@@ -12,9 +12,14 @@ Backward(s) == LET tt == (s[3]-1)%T
                    xx == (s[1]-G(s[2],tt))%M
                IN <<xx,(s[2]-F(xx,tt))%M,tt>>
 Init == /\ origin \in States
-        /\ <<x,h,t>> = origin
-Next == /\ \/ <<x',h',t'>> = Forward(<<x,h,t>>)
-           \/ <<x',h',t'>> = Backward(<<x,h,t>>)
+        /\ x = origin[1]
+        /\ h = origin[2]
+        /\ t = origin[3]
+SetState(s) == /\ x' = s[1]
+               /\ h' = s[2]
+               /\ t' = s[3]
+Next == /\ \/ SetState(Forward(<<x,h,t>>))
+           \/ SetState(Backward(<<x,h,t>>))
         /\ UNCHANGED origin
 Spec == Init /\ [][Next]_vars
 TypeOK == <<x,h,t>> \in States
