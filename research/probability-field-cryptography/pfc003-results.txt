@@ -1,0 +1,14 @@
+round trips: 5120 distinct complete states per key: 1024
+visible values: 16 multiplicities: [64]
+directed costs A,B: [(3, 11), (7, 5)] circulation: -10
+driven path A work 3 heat into system -3
+driven path B work -3 heat into system 3
+cycle current 0.34739687 entropy production rate 1.042190611
+toy matching keys: [173] Grover iterations: 12
+Grover 0 0.00390625
+Grover 1 0.034790993
+Grover 4 0.284742802
+Grover 8 0.763722144
+Grover 12 0.999947042
+Shor control Fourier peaks: [(0, 0.25), (16, 0.25), (32, 0.25), (48, 0.25)]
+order: 4 factors: 3 5
