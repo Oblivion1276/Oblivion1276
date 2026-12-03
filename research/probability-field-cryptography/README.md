@@ -12,13 +12,22 @@ Copy `formal/PFC.lean` into a Lean project with a compatible mathlib installatio
 
 ## TLA+ / TLC
 
-From the formal directory, with Java and the official tla2tools.jar installed, run:
+From `formal/`, with Java and the official [TLA+ v1.7.4 release JAR](https://github.com/tlaplus/tlaplus/releases/tag/v1.7.4), run:
 
 ```sh
-java -cp /path/to/tla2tools.jar tlc2.TLC -config Convergence.cfg Convergence.tla
+java -XX:+UseParallelGC -cp /path/to/tla2tools.jar tlc2.TLC -workers 1 -config Convergence.cfg Convergence.tla
+java -XX:+UseParallelGC -cp /path/to/tla2tools.jar tlc2.TLC -workers 1 -config TemporalField.cfg TemporalField.tla
 ```
 
-The model is bounded and abstracts the relevant transitions. TLC was unavailable in the authoring runtime; no model-checking result is claimed. See https://lamport.azurewebsites.net/tla/tla.html and https://leanprover-community.github.io/ for tooling.
+Reproduced December 3, 2026 with TLC 2.19 (revision `5a47802`) and OpenJDK 21.0.13.1.
+JAR SHA-256: `936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88`.
+
+| Model | States generated | Distinct states | Result |
+| --- | ---: | ---: | --- |
+| `Convergence` (unchanged) | 43,680 | 6,240 | No errors |
+| `TemporalField` (scalar assignments; unchanged configuration) | 132,096 | 65,536 | `TypeOK` and `RoundTrip` passed |
+
+The original temporal model stopped while generating initial states because the tuple equality did not bind `x`. The correction binds each variable separately in both initial and successor states without changing the forward or backward functions. These are bounded model checks, not a proof of general reversibility or cryptographic security.
 
 ## PFC-003 (v0.2, December 3, 2026)
 
@@ -26,4 +35,4 @@ The [updated paper](paper.md) now includes sections 11–13 on fixed-domain temp
 
 Run `python3 temporal_experiment.py` using the Python standard library; compare with [the recorded results](pfc003-results.txt). These controls were executed: 5,120 round trips passed, two directed cost paths exhibited opposite asymmetries, the driven first-law and cycle examples were checked, and Grover/Shor toy distributions were simulated. No actual hardware energy, quantum hardware or production cipher was tested.
 
-Candidate formalizations: [TemporalField.lean](formal/TemporalField.lean), [TemporalField.tla](formal/TemporalField.tla), [TemporalField.cfg](formal/TemporalField.cfg). Run `lake env lean TemporalField.lean` in a compatible mathlib project and `java -cp /path/to/tla2tools.jar tlc2.TLC -config TemporalField.cfg TemporalField.tla` from `formal/`. Neither Lean nor TLC was available locally; these are unexecuted sources.
+Formalizations: [TemporalField.lean](formal/TemporalField.lean), [TemporalField.tla](formal/TemporalField.tla), and [TemporalField.cfg](formal/TemporalField.cfg). The TLC result is above. Lean remains unverified; to reproduce the Lean check, run `lake env lean TemporalField.lean` in a compatible mathlib project.
