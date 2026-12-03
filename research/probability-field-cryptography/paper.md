@@ -1,11 +1,11 @@
 # Probability Field Cryptography (PFC): Reversible Convergence, Gauge-Field Event Dynamics, and Configurable Thermodynamic Costs
 
-**PFC-001/002 consolidated working preprint — version 0.1, December 1, 2026**  
+**PFC-001/002/003 consolidated working preprint — version 0.2, December 3, 2026**  
 Research direction and original questions: **Oblivion1276**. Mathematical formulation, numerical verification, and writing: AI-assisted (OpenAI GPT). Not peer reviewed; not a deployable cipher.
 
 ## Abstract
 
-We propose Probability Field Cryptography (PFC), a research framework in which ordered secret events, probability distributions over transformations, convergent paths, non-Abelian gauge transport, and gravitational-inspired potentials interact with explicit computational-energy policies. Our first exact experiments use an accelerated Collatz map lifted into a history register: all 20,480 round trips over 4,096 inputs and five depths are recovered, while the visible projection contracts to 337 distinct states after 32 steps. For uniform consecutive inputs, a single step loses asymptotically one-third of a bit in its visible projection. A finite quaternion-group model distinguishes two convergent paths through relative holonomy; all 262,144 local gauge assignments preserve the loop trace. A conservative potential model gives directional cost asymmetry but constrains the difference to endpoint potentials. We formulate a driven extension, a thermal energy-estimation model, and an adversarial energy-to-success metric. Exact joule enforcement, cryptographic hardness, physical gravitation, continuum Yang–Mills and secure autobiographical credentials remain open research questions. Python experiments and candidate Lean/TLA+ models accompany the paper.
+We propose Probability Field Cryptography (PFC), a research framework in which ordered secret events, probability distributions over transformations, convergent paths, non-Abelian gauge transport, and gravitational-inspired potentials interact with explicit computational-energy policies. Our first exact experiments use an accelerated Collatz map lifted into a history register: all 20,480 round trips over 4,096 inputs and five depths are recovered, while the visible projection contracts to 337 distinct states after 32 steps. For uniform consecutive inputs, a single step loses asymptotically one-third of a bit in its visible projection. A finite quaternion-group model distinguishes two convergent paths through relative holonomy; all 262,144 local gauge assignments preserve the loop trace. A conservative potential model gives directional cost asymmetry but constrains the difference to endpoint potentials. We formulate a driven extension, a thermal energy-estimation model, and an adversarial energy-to-success metric. Exact joule enforcement, cryptographic hardness, physical gravitation, continuum Yang–Mills and secure autobiographical credentials remain open research questions. Python experiments and candidate Lean/TLA+ models accompany the paper. Version 0.2 adds fixed-domain temporal reversibility (5,120 round trips), nonconservative circulation, first-law and driven-cycle controls, and simulations of Grover search and Shor order-finding distributions; none proves post-quantum security.
 
 ## 1. Research objective and scope
 
@@ -153,7 +153,120 @@ Run the companion experiment with Python 3 (standard library only). The table in
 
 Next research gates: construct a genuinely invertible fixed-domain driven field; test full state restoration and path-history collisions; compare equilibrium and driven kernels; evaluate a standard authenticated-encryption control; explore independent event routes and exact credential entropy; measure energy and leakage on real hardware; investigate bandwidth-hard lower bounds; invite external cryptanalysis. Keep the physical Yang–Mills/gravity hypotheses and simulated PFC analogues distinct. No claim of breaking or improving AES is made.
 
-## References
+## 11. PFC-003: Driven temporal fields and nonconservative costs (December 3, 2026)
+
+This extension investigates a fixed-size reversible state, path-dependent directed costs, an explicit first-law toy model, and classical simulations of Shor/Grover controls. The experiments are independent controls, not a single implemented quantum-resistant cipher. The original Collatz and Q8 findings remain unchanged.
+
+### 11.1 Fixed-domain temporal evolution
+
+Let x,h belong to Z/MZ, t belong to Z/TZ, and let K be a fixed key. Use two coupled modular shears and advance the clock:
+
+$h'=h+f_K(x,t)\pmod M,\quad x'=x+g_K(h',t)\pmod M,\quad t'=t+1\pmod T.$
+
+The inverse first restores t=(t'-1) mod T, then x=x'-g_K(h',t) mod M, then h=h'-f_K(x,t) mod M. Substitution proves both compositions are identities on the declared domain; f and g need not be invertible. Any fixed number of iterations is therefore a permutation of the complete state. This is an elementary reversible coupling, not a new primitive. If the clock or field is discarded, reversibility of the projection is not implied.
+
+In the numerical control, M=16, T=4, f=x²+(t+1)x+K mod M and g=h²+3h+t+floor(K/16) mod M. Exhaust all 1,024 states for each K in {0,1,37,173,255}, run seven rounds then reverse seven rounds. All 5,120 checks recover the initial state exactly; each key has 1,024 distinct complete outputs. The visible x coordinate has 16 values, each with 64 preimages across the full domain. This multiplicity follows from the permutation and projection sizes, not evidence of cryptographic hiding. Unlike the earlier Collatz lift the register is bounded; it does not encode arbitrary path histories without loss.
+
+The eventual gauge-coupled version could derive f or g from exact encodings of conjugation-invariant loop observables (e.g. the Q8 trace score) and earlier recoverable state variables. If each shear depends only on variables that remain unchanged during that shear, inversion remains valid. A key-dependent probability sampler could similarly be a deterministic, exactly specified function of the unchanged variables, key, nonce and phase. Independently sampled or overwritten field values require a reversible extension or protected record. These gauge/probability/temporal couplings are proposed, not implemented in this control. Neither the continuum Yang–Mills theory nor physical gravity is established by modular arithmetic.
+
+### 11.2 Nonconservative directed cost
+
+Let directed transition costs w_t(x,y) be nonnegative modeled resource scores, independent of the mathematical inverse operation. A candidate decomposition is
+
+$w_t(x,y)=b_t(x,y)+\max(0,V_t(y)-V_t(x))+d_t(x,y),$
+
+with nonnegative baseline b and extra directed cost d. Define a_xy=w(x,y)-w(y,x). On a static graph, if a_xy=V(y)-V(x), every cycle sum of a is zero by telescoping. Conversely, on a connected graph with both directions allowed, zero circulation on all cycles implies a scalar representation: integrate a from a chosen reference node, with path independence guaranteed by the cycle condition. Nonzero circulation is therefore an obstruction to the static conservative model.
+
+For a diamond graph S->A->D and S->B->D, assign edge costs (forward, reverse):
+
+| Edge | Forward | Reverse |
+|---|---:|---:|
+| S-A | 1 | 5 |
+| A-D | 2 | 6 |
+| S-B | 3 | 2 |
+| B-D | 4 | 3 |
+
+Path A has (3,11) and path B (7,5); circulation along S-A-D-B-S is (3-11)-(7-5)=-10. If encryption is defined as the reverse direction, A is encryption-intensive (11 vs 3), whereas B is decryption-intensive (5 vs 7). Both are abstract scores. A graph traversal constraint does not bind an arbitrary attacker: the attacker may compute the same output without traversing any edge.
+
+### 11.3 Driven field and first law
+
+Separate mathematical cost scores from physical thermodynamic accounting. With heat Q and work W positive into the system, Delta U=W+Q. Consider two jumps at fixed potential with one external protocol switch while at an intermediate node. Let V0(S,A,B,D)=(0,1,2,0) and V1=(0,4,-1,0). Jump S->p at V0, switch V0->V1 at p, then jump p->D at V1. Assign Q=V0(p)-V0(S)+V1(D)-V1(p) to the jumps and W=V1(p)-V0(p) to the switch. Algebraically Q+W=V1(D)-V0(S). Path A gives W=3,Q=-3; path B gives W=-3,Q=3. Equal endpoints allow different exchange of work and heat without violating energy conservation. This is a dimensionless first-law example, not a physical heat experiment. It is not the preceding cost graph.
+
+For a continuous-time Markov model with symmetric attempt frequency nu_xy=nu_yx>0, thermal energy theta>0 and antisymmetric driving A_xy=-A_yx, use
+
+$k_{xy}=\nu_{xy}\exp[(A_{xy}-(V_y-V_x))/(2\theta)].$
+
+Then log(k_xy/k_yx)=(A_xy-(V_y-V_x))/theta. Interpreting A_xy as external work per jump and heat to the bath as A_xy-(V_y-V_x) gives a local-detailed-balance ratio at a single temperature [15]. On a three-state cycle with flat potential, theta=1, nu=1, clockwise A=1 and counterclockwise A=-1, the stationary distribution is uniform. The net current per oriented edge J=(exp(1/2)-exp(-1/2))/3=0.347396870 and the stationary entropy production rate in dimensionless entropy units is 3J log(k+/k-)=1.042190611. Uniform probabilities therefore do not imply equilibrium or absence of dissipation. A physical model would need a justified reservoir, drive, units and rates. The Markov dynamics alone are not a reversible cipher; the reversible complete-state model above is a separate control.
+
+A dynamic decryption policy may choose a work target based on public versioned context or an authenticated trusted policy. It must define who sets the policy, when budgets are frozen, how rollback/replay is prevented, and what protects the key-release boundary. The minimum cost across independently available offline recovery paths remains an upper bound on attack cost. Changing a software-defined score or applying extra unrelated computation does not make cryptographic inversion hard. Calibration of temperature/power traces is still required for energy measurements.
+
+## 12. Post-quantum PFC: adversary models and controls
+
+### 12.1 Shor and algebraic structure
+
+Shor's algorithm solves integer factorization and discrete logarithms in polynomial quantum time under the standard circuit model [16]. It targets specific hidden algebraic structure; not every deterministic or periodic process is an instance of the efficient hidden-period problem. RSA and conventional elliptic-curve public-key primitives are affected; a sufficiently capable fault-tolerant quantum computer is required. The existence of a four-phase clock or Collatz parity structure is not itself evidence for or against a Shor attack.
+
+Our control simulates the finite Fourier measurement distribution of modular exponentiation x -> 2^x mod 15 on x=0,...,63, tracing out the output register. For Q=64 and groups G_v={x:2^x mod 15=v},
+
+$p(y)=Q^{-2}\sum_v\left|\sum_{x\in G_v}e^{2\pi ixy/Q}\right|^2.$
+
+The only nonzero numerical peaks are y=0,16,32,48, each probability 1/4. An informative sample such as y=16 gives y/Q=1/4, suggesting order r=4, verified by modular powers. Since 2^(r/2)=4, gcd(4-1,15)=3 and gcd(4+1,15)=5. Some samples are uninformative or require retries. This is a classical Fourier-distribution simulation of a small known example, not an implementation on a quantum computer or a scalable factoring benchmark.
+
+For PFC the next structural cryptanalysis should investigate whether public observations reveal periods, hidden shifts, low-degree polynomials, conjugacies, group symmetries or other efficiently exploitable relations. The tiny Q8 group and modular-shear control cannot be used as cryptographic keys.
+
+### 12.2 Grover and probability trajectories
+
+Grover's search [17] rotates a quantum state toward marked candidates. For N candidate keys and m marked keys, let sin²(theta)=m/N. After j ideal Grover iterations, the marked probability is
+
+$P_j=\sin^2((2j+1)\theta).$
+
+The generalized amplitude-amplification result applies to a coherent preparation A with initial success probability a and access to A and its inverse, with order 1/sqrt(a) uses [18]. Thus a biased probability field can favor either an authorized route or an adversary's candidate search. Probability distributions are not amplitudes; phases and coherent operations matter. No property of a probability field alone establishes quantum resistance.
+
+Our toy control uses the seven-round temporal permutation, key space 0..255, target key 173, and three public input/output examples with inputs (0,0,0), (1,2,1), (8,13,2). Exhaustive enumeration finds one matching key. A direct state-vector simulation flips the sign of the marked amplitude and reflects amplitudes about their mean. It checks normalization and the analytic probability at each iteration.
+
+| Grover iterations | Marked probability |
+|---:|---:|
+| 0 | 0.003906250 |
+| 1 | 0.034790993 |
+| 4 | 0.284742802 |
+| 8 | 0.763722144 |
+| 12 | 0.999947042 |
+
+This is a useful negative control: exact reversibility and a dynamically evolving field did not obstruct generic quantum search. The simulator precomputes the marked set using classical enumeration; it models an ideal oracle, not its synthesis cost. A real coherent key-verification oracle would have to compute the trial transformation, compare against an independently recognizable target, mark success and uncompute scratch state. Estimate circuit width, depth, non-Clifford gates, error correction and energy for all those steps. Do not equate a query with a CPU operation.
+
+For uniform n-bit keys and a unique verifiable candidate, ideal Grover query scaling is O(2^(n/2)); expected sequential classical exhaustive search is (2^n+1)/2 trials. Neither expression is a proven physical joule lower bound. An autobiographical secret is not necessarily uniform; candidate ordering and correlations matter. Multiple accepted keys or alternative recovery routes can increase marked probability. Longer path counts do not increase the original secret entropy.
+
+### 12.3 Quantum extension of the field
+
+A permutation of a finite complete state set defines a unitary matrix by U_K|s>=|F_K(s)>; its inverse is its adjoint. A time-dependent sequence of such operators is unitary and reverses in opposite order. More generally, a candidate finite Hermitian Hamiltonian H(t) defines time-ordered evolution U(t)=T exp[-i integral H(s)ds/hbar]; a reverse operation requires the inverse ordered protocol. Classical stochastic transitions generally do not define unitary maps without extra registers. One can embed a random seed and keep a coherent history, but discarding that history or measuring mid-computation changes the model.
+
+Possible future Hamiltonian terms include gauge-invariant holonomy, a bounded gravity-inspired diagonal potential, temporal couplings and event-dependent interactions. Their units, Hermiticity, boundary conditions and symmetries must be stated. This is a proposal for mathematical quantum simulation, not quantum gravity, a solution of Yang–Mills, or an encryption hardness assumption. Unitary reversibility is also what makes a coherent search oracle possible.
+
+### 12.4 Resource accounting and baseline architecture
+
+Define the adversary class to include classical, quantum and hybrid algorithms. For fixed success q, report infimum expected energy separately within each class and take the minimum over their union. Quantum whole-system energy includes cryogenics where applicable, control electronics, classical preprocessing and error-correction processing, memory and communication, not just logical gates. Resource estimation must account for architectural tradeoffs [19]. Energy per ideal Grover query times the query count is a scenario estimate, not a hardware-independent lower bound. Physical data are still absent.
+
+Use a conservative baseline: standardized ML-KEM (FIPS 203) for post-quantum key establishment when public-key exchange is needed, authenticated protocol integration and standard key derivation, AES-256-GCM or another reviewed AEAD for data protection, with unique nonces as required [20,21]. ML-DSA and SLH-DSA are signatures, not encryption. NIST selected HQC as an additional code-based KEM in March 2025; selection is distinct from a final standard [22]. A local password-protected store need not use a KEM at all. PFC may be an experimental inner transform under a separate domain-separated key; never claim the experimental layer adds proven strength or substitute it for reviewed primitives. A hybrid composition requires a justified combiner and authenticated negotiation. Maintain versioned algorithm identifiers and crypto agility. We do not rely on unverified news of encryption being broken.
+
+## 13. Reproducibility, formalization and next research gates
+
+Run python3 temporal_experiment.py in this directory; pfc003-results.txt records the December 3 execution. This uses only the Python standard library. The 5,120 finite round trips, two directed cost paths, first-law checks, cycle-rate calculation and two quantum controls were executed locally in the authoring environment. No real quantum or physical energy measurement was performed. Floating-point Fourier/amplitude values are checked to tolerance. See formal/TemporalField.lean for candidate inverse, circulation and first-law algebra and formal/TemporalField.tla with its cfg for bounded transition/inverse checks. Lean and TLC remain unavailable here; the formal files are unexecuted candidates, not machine-certified theorems. The pen-and-paper inverse argument is separate.
+
+Priority gates: (1) integrate exact probability selection and gauge-invariant holonomy into the reversible shears; (2) specify keyed domain, nonce, field update and complete inverse with protected metadata; (3) analyze structural distinguishers and differential/linear behavior, then construct coherent oracle resource estimates; (4) compare classical and quantum memory-hard/bandwidth-hard assumptions with reviewed primitives, including reversible memory tradeoffs; (5) design calibrated thermal and wall-power experiments across hardware with leakage controls; (6) model authenticated policy epochs and alternative key-release paths, including rollback and bypass; (7) independently run Lean/TLC and publish counterexamples and negative results. The goal is falsifiable evidence, not security by complexity.
+
+### PFC-003 references
+
+15. U. Seifert, Stochastic thermodynamics, fluctuation theorems and molecular machines, Rep. Prog. Phys. 75 (2012), 126001. https://arxiv.org/abs/1205.4176
+16. P. W. Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. https://arxiv.org/abs/quant-ph/9508027
+17. L. K. Grover, A fast quantum mechanical algorithm for database search (1996). https://arxiv.org/abs/quant-ph/9605043
+18. G. Brassard, P. Høyer, M. Mosca and A. Tapp, Quantum Amplitude Amplification and Estimation. https://arxiv.org/abs/quant-ph/0005055
+19. Optimizing Resource Efficiencies for Scalable Full-Stack Quantum Computers, PRX Quantum 4, 040319 (2023). https://doi.org/10.1103/PRXQuantum.4.040319
+20. NIST, Post-Quantum Cryptography and FAQ. https://csrc.nist.gov/projects/post-quantum-cryptography ; https://csrc.nist.gov/projects/post-quantum-cryptography/faqs
+21. NIST FIPS 203 (ML-KEM). https://csrc.nist.gov/pubs/fips/203/final ; RFC 9958, Post-Quantum Cryptography for Engineers. https://www.rfc-editor.org/rfc/rfc9958.html
+22. NIST, HQC selection (March 11, 2025). https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption
+
+
+## References (PFC-001/002)
 
 1. NIST FIPS 197, Advanced Encryption Standard; NIST SP 800-38E, XTS-AES. https://csrc.nist.gov/pubs/fips/197/final ; https://csrc.nist.gov/pubs/sp/800/38/e/final
 2. S. Goldwasser and S. Micali, Probabilistic Encryption (1984). https://doi.org/10.1016/0022-0000(84)90070-9
