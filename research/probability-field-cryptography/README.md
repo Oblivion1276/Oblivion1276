@@ -43,3 +43,8 @@ Section 14 of the [working preprint](paper.md) introduces protected identity, au
 All graph data are synthetic unless imported, in which case they remain unverified. No actual LLM, neural backdoor, secure signature implementation or hardware chip was tested. The clock invariant demonstrates that the reversible field is not a secure pseudorandom permutation.
 
 The newly authored Research Lab software is provided under the [MIT license](research_lab/LICENSE); this license is scoped to the lab, not the entire repository or prior papers.
+
+
+## PFC v0.5 (December 6, 2026)
+
+[Paper section 16](paper.md) adds literary credit to *Shadow Slave* by Guiltythree, identity plurality/conflict resolution, PFC-005A public-clock synchronization, and actual CPU neural telemetry. Run `node research_lab/identity_clock_controls.js` for the eight identity cases and 5,120 clock round trips. Run `python3 research_lab/neural_telemetry.py --out telemetry` with PyTorch installed in an isolated Python environment (tested 2.10.0+cpu; official install instructions https://pytorch.org/get-started/locally/). Import `telemetry/measured_telemetry.json` into the [v0.5 lab](research_lab/index.html), or download and import [the rounded measured example](research_lab/measured_example.json). [Neural results](research_lab/neural_results.json) contain signed activation values for two probes (signed here means positive/negative numbers, not cryptographically signed). The lab imports normalized magnitude and architectural connectivity; full observations are recorded separately. No pretrained model or GPU needed. The browser UI has not been independently tested; actual LLM defenses, cryptographic authentication and hardware remain open.
