@@ -1,0 +1,36 @@
+{
+  "torch": "2.10.0+cpu",
+  "seeds": 5,
+  "canonical_before_mean": 0.9919921875,
+  "mean": {
+    "naive": {
+      "canonical": 0.0431640625,
+      "role": 0.98828125
+    },
+    "freeze_hidden": {
+      "canonical": 0.023046875,
+      "role": 0.9904296875
+    },
+    "ewc_10": {
+      "canonical": 0.040234375,
+      "role": 0.9837890625
+    },
+    "ewc_100": {
+      "canonical": 0.0740234375,
+      "role": 0.9609375
+    },
+    "ewc_1000": {
+      "canonical": 0.505859375,
+      "role": 0.4921875
+    },
+    "replay_128": {
+      "canonical": 0.5162109375,
+      "role": 0.974609375
+    },
+    "separate_head": {
+      "canonical": 0.9919921875,
+      "role": 0.9912109375
+    }
+  },
+  "notes": "Executed CPU run summary. Re-run ewc_roles.py to generate full seed-level ewc_results.json. Toy task, not LLM defense."
+}
