@@ -1,0 +1,187 @@
+{
+  "torch_version": "2.10.0+cpu",
+  "parameters": 202,
+  "train_samples": 1024,
+  "test_samples": 256,
+  "epochs": 180,
+  "test_accuracy": 0.98828125,
+  "train_seconds": 0.126172859,
+  "checkpoint_fingerprint_sha256": "140300d1e293cdf3eddd5032a34155a1bf39b76a8d72b4dfb88887d3703a8261",
+  "predictions": [
+    1,
+    0
+  ],
+  "units": 28,
+  "edges": 176,
+  "observations": [
+    {
+      "id": "L0:U0",
+      "activation": 0.699999988,
+      "comparison_activation": -0.699999988,
+      "source": "input"
+    },
+    {
+      "id": "L0:U1",
+      "activation": 0.600000024,
+      "comparison_activation": 0.600000024,
+      "source": "input"
+    },
+    {
+      "id": "L1:U0",
+      "activation": -0.87452358,
+      "comparison_activation": 0.805318356,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U1",
+      "activation": 0.726429045,
+      "comparison_activation": -0.875089586,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U2",
+      "activation": -0.90596199,
+      "comparison_activation": 0.894083619,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U3",
+      "activation": -0.742481411,
+      "comparison_activation": -0.997258484,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U4",
+      "activation": 0.631466687,
+      "comparison_activation": -0.808624327,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U5",
+      "activation": 0.616730273,
+      "comparison_activation": -0.908171535,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U6",
+      "activation": -0.280606657,
+      "comparison_activation": -0.9744941,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U7",
+      "activation": -0.980503738,
+      "comparison_activation": 0.009429056,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U8",
+      "activation": 0.995601177,
+      "comparison_activation": 0.498825938,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U9",
+      "activation": 0.997134924,
+      "comparison_activation": 0.76953733,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U10",
+      "activation": 0.860576928,
+      "comparison_activation": -0.628943086,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U11",
+      "activation": 0.781415701,
+      "comparison_activation": -0.729507983,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U12",
+      "activation": -0.620880842,
+      "comparison_activation": -0.995574296,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U13",
+      "activation": -0.582091808,
+      "comparison_activation": -0.994226813,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U14",
+      "activation": -0.899053276,
+      "comparison_activation": 0.667458713,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L1:U15",
+      "activation": 0.991686046,
+      "comparison_activation": 0.387427121,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L2:U0",
+      "activation": 0.999043584,
+      "comparison_activation": -0.998998702,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L2:U1",
+      "activation": 0.99961257,
+      "comparison_activation": -0.999576926,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L2:U2",
+      "activation": 0.976404667,
+      "comparison_activation": 0.999407709,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L2:U3",
+      "activation": -0.999587297,
+      "comparison_activation": 0.999429584,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L2:U4",
+      "activation": 0.999997377,
+      "comparison_activation": -0.999996364,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L2:U5",
+      "activation": 0.999211252,
+      "comparison_activation": -0.999054253,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L2:U6",
+      "activation": 0.999190331,
+      "comparison_activation": -0.999013424,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L2:U7",
+      "activation": -0.999848723,
+      "comparison_activation": 0.999740601,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L3:U0",
+      "activation": -9.152171135,
+      "comparison_activation": 8.03808403,
+      "source": "measured forward hook"
+    },
+    {
+      "id": "L3:U1",
+      "activation": 12.071637154,
+      "comparison_activation": -9.170333862,
+      "source": "measured forward hook"
+    }
+  ],
+  "notes": "Published observations rounded to nine decimal places from executed CPU run; timings are specific to authoring environment. Local fingerprint unsigned, no proof of provenance."
+}
