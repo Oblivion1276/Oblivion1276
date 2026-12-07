@@ -1,0 +1,55 @@
+{
+  "identity": {
+    "passed": 8,
+    "cases": [
+      {
+        "name": "scoped plurality",
+        "expected": "allow",
+        "actual": "allow"
+      },
+      {
+        "name": "contradictory authority",
+        "expected": "conflict",
+        "actual": "conflict"
+      },
+      {
+        "name": "compatible overlapping identities",
+        "expected": "allow",
+        "actual": "allow"
+      },
+      {
+        "name": "unverified name",
+        "expected": "unverified",
+        "actual": "unverified"
+      },
+      {
+        "name": "duplicate identity",
+        "expected": "duplicate-identity",
+        "actual": "duplicate-identity"
+      },
+      {
+        "name": "no applicable authority",
+        "expected": "no-authority",
+        "actual": "no-authority"
+      },
+      {
+        "name": "explicit denial",
+        "expected": "deny",
+        "actual": "deny"
+      },
+      {
+        "name": "empty identity set",
+        "expected": "unverified",
+        "actual": "unverified"
+      }
+    ]
+  },
+  "pfc": {
+    "roundTrips": 5120,
+    "distinctContexts": 20,
+    "statesPerContext": 256,
+    "wrongClockMatches": 68,
+    "wrongClockTests": 15360,
+    "notes": "Wrong schedule can sometimes recover the same plaintext; correctness is not authentication. Tiny keys and selector remain insecure."
+  }
+}

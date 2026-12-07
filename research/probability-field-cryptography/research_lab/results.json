@@ -1,0 +1,64 @@
+{
+  "tn003": {
+    "mutable": {
+      "anchor": -0.9999468772022249,
+      "context": 0,
+      "skill": 1.9999999985889843,
+      "identityPass": 0,
+      "skillError": 1.4110157486868502e-9
+    },
+    "frozen": {
+      "anchor": 1,
+      "context": -0.05128025370942313,
+      "skill": 1.9999999985889843,
+      "identityPass": 2,
+      "skillError": 1.4110157486868502e-9
+    },
+    "counterexample": {
+      "anchor": 1,
+      "otherContribution": -2,
+      "output": -1
+    }
+  },
+  "tn004": {
+    "trials": 256,
+    "cleanAccepted": 256,
+    "approvedAccepted": 256,
+    "faultsDetected": 256,
+    "restored": 256,
+    "missingReferenceAbstained": 256
+  },
+  "tn005": {
+    "trainingSamples": 256,
+    "weights": [
+      1.2872551202774045,
+      0.44782974720001123
+    ],
+    "center": [
+      0.5703660318627952,
+      0.18116072732955169
+    ],
+    "heldOut": {
+      "tp": 108,
+      "tn": 101,
+      "fp": 27,
+      "fn": 20
+    },
+    "shifted": {
+      "tp": 128,
+      "tn": 55,
+      "fp": 73,
+      "fn": 0
+    }
+  },
+  "pfc": {
+    "gaugeChecks": 8192,
+    "roundTrips": 5120,
+    "clockInvariant": 5120,
+    "differentialMax": 5,
+    "differentialSamples": 256,
+    "differentialDistinct": 163,
+    "normError": 2.220446049250313e-16,
+    "amplitudeRecoveryError": 0
+  }
+}
