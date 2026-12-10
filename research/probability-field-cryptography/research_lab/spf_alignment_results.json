@@ -1,0 +1,16 @@
+{
+  "train": 22,
+  "test": 42,
+  "unaligned_rmse": 1.0084674117832664,
+  "rotation_rmse": 0,
+  "shear_rotation_rmse": 0.4717398617795553,
+  "max_pairwise_distance_error": 6.661338147750939e-16,
+  "one_anchor_known_rotation_rmse": 0,
+  "drift_rmse": 0.14999999999999997,
+  "drift_alarm_at_0_05": true,
+  "clean_alarm_at_0_05": false,
+  "alias_trials": 1024,
+  "class_recovery": 1024,
+  "unique_originals": 1024,
+  "unique_aliases": 253
+}
