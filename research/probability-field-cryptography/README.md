@@ -53,3 +53,8 @@ The newly authored Research Lab software is provided under the [MIT license](res
 ## PFC v0.6 (December 6, 2026)
 
 [Section 17](paper.md) supersedes multiple-True-Names-per-agent as the intended architecture: one canonical identity per intelligence, contextual personas/aliases/application suits. Run `python3 research_lab/ewc_roles.py` with CPU PyTorch to reproduce the five-seed EWC, freezing, replay and separate-head experiment; the script generates full seed-level `ewc_results.json`. [Executed summary](research_lab/ewc_summary.json). Negative EWC controls and independent-head limitations are retained. No LLM or security defense validation. APS integration is proposed; no Yggdrasil deployment change.
+
+
+## PFC v0.7 (December 9, 2026) — PFC-SPF-001
+
+[Paper section 18](paper.md#18-pfc-v07--pfc-spf-001-semantic-probability-fields-aligned-representations-and-protected-conceptual-identity-december-9-2026) introduces the hybrid conceptual ontology, choice, contextual distributions, geometric alignment, conceptual integrity and exact versus semantic encryption tracks. Run `node research_lab/spf_alignment_controls.js` for the [synthetic controls](research_lab/spf_alignment_controls.js); [recorded results](research_lab/spf_alignment_results.json). Executed JavaScript controls show exact 2D rotation alignment, failure of rotation alone on a shear, geometry leakage, one-anchor rotation recovery, toy drift detection and loss/leakage in random aliases. No actual neural model or encryption implementation was tested. Standard authenticated encryption remains the security baseline; SPF/PFC is experimental. No Yggdrasil deployment changes.
